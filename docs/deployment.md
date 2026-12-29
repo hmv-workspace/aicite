@@ -34,8 +34,7 @@
 
 ### Released Versions
 
-- **npm:** `0.0.1`, `0.0.2`, `0.0.3`, `0.0.4`
-- **PyPI:** `0.0.4`
+See the version history on [npm](https://www.npmjs.com/package/aicite?activeTab=versions) and [PyPI](https://pypi.org/project/aicite/#history).
 
 ---
 
