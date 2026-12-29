@@ -1,7 +1,7 @@
 # AiCite — Requirements
 
-> **Document Version:** 1.1  
-> **Last Updated:** 07 August 2026  
+> **Document Version:** 1.2  
+> **Last Updated:** 29 December 2026  
 > **Scope:** This document defines WHAT AiCite is and what it should do. It captures the current implementation status and near-term roadmap. It includes project goals, user requirements, functional and non-functional specifications, constraints, and assumptions. Items not yet implemented are explicitly marked.  
 > **Out of scope:** Designs, schemas, APIs, code structure, test cases, deploy steps. Those belong in `architecture.md`, `development.md`, `testplan.md`, and `deployment.md`.
 
@@ -35,6 +35,8 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 - **G4 — Low-friction adoption:** minimal prerequisites, non-interactive CLI, safe defaults (no overwrites without explicit intent).
 - **G5 — Project tracking:** Enable real-time progress tracking through documentation with status indicators for requirements, architecture, and implementation.
 - **G6 — Discoverable onboarding:** after `setup`, users can immediately find “what to do next” via clear visual guides and usage documentation.
+- **G7 — Docs-as-code for any workspace:** an agent skill understands the folder, asks for its purpose when there are no docs, and keeps a small, fixed doc set as the single source of truth. The CLI remains available for non-interactive setup.
+- **G8 — Docs in the loop:** agents check the docs before and after every task. The user owns what the docs expect.
 
 ### Objectives (measurable)
 
@@ -75,6 +77,10 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 | UC-009 | Update agent content only | User can update agent guidance (`.github/`, `.kilocode/`, `.cursor/`, `CLAUDE.md`) without overwriting their documentation.
 | UC-010 | Identify what was generated | User can tell which files/folders were generated for `docs` vs each selected tool target (Copilot/KiloCode/Cursor/Claude), without reading code or the npm/PyPI package.
 | UC-011 | Generate only Claude Code guidance | Only `CLAUDE.md` plus `docs/` are generated.
+| UC-012 | Start docs with the agent skill | A small, tailored doc set and `AGENTS.md`.
+| UC-013 | Bring docs back in step | The skill flags conflicts and proposes the smallest useful update.
+| UC-014 | Document related projects | Shared docs at the top; project-specific docs where they are needed.
+| UC-015 | Oversee many projects | A lead sees what each project should do, what it is doing, and the gaps.
 
 ---
 
@@ -118,6 +124,22 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 | FR-025 | Provide a way to detect if a project was initialized with AiCite (e.g., marker file, version in package.json) | Medium | 🔄 Proposed
 | FR-026 | Support selective update of agent content (e.g., `.github/`, `.kilocode/`) without overwriting user-generated docs | High | 🔄 Proposed
 | FR-027 | Support installation directly from git repository using `uv tool install` | Medium | 🔄 Proposed
+
+### Agent Skill
+
+| ID | Requirement | Priority | Status |
+|---|---|---:|---|
+| FR-030 | Provide an `aicite` skill, installable from this repo, that can be run at any time | High | 🔄 In Progress (built; not yet released)
+| FR-031 | Inspect the folder first; ask for the goal or purpose when there are no docs | High | 🔄 In Progress
+| FR-032 | Use only the template doc set, creating the docs the project has content for; add others only on request; always include `AGENTS.md` | High | 🔄 In Progress
+| FR-033 | Get approval before writing and never silently overwrite a file | High | 🔄 In Progress
+| FR-034 | Mark assumptions and unknowns instead of inventing content | High | 🔄 In Progress
+| FR-035 | The generated `AGENTS.md` requires a docs check before and after every task | High | ✅ Implemented (template, shared with the CLI)
+| FR-036 | Use `templates/basic/` from the plugin, or fetch it from the public repo; keep no second copy | Medium | 🔄 In Progress
+| FR-037 | Flag conflicts between docs, or between docs and code, for the user to settle | High | 🔄 In Progress
+| FR-038 | Support single projects, related projects, and folders that oversee other projects | High | 🔄 In Progress
+| FR-039 | Adapt content to the project's stack | High | 🔄 In Progress
+| FR-040 | Offer `setup`, `review` (read-only), and `cleanup` modes in one skill | High | 🔄 In Progress
 
 #### Acceptance Criteria (for FR-007, FR-014, FR-025)
 
@@ -166,7 +188,7 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 
 | ID | Requirement | Target | Status |
 |---|---|---|---|
-| NFR-SEC-001 | No network calls during setup | All operations are local filesystem reads/writes | ✅ Implemented (current code is local-only)
+| NFR-SEC-001 | No network calls during CLI setup | All operations are local filesystem reads/writes | ✅ Implemented (current code is local-only)
 | NFR-SEC-002 | Safe-by-default overwrites | No overwrites unless explicitly requested | ✅ Implemented
 | NFR-SEC-003 | Predictable output paths | Writes only within the current working directory | ✅ Implemented (relative copy destination)
 
@@ -183,7 +205,7 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 ### Verified Constraints (from code/package metadata)
 
 - CLI runtime is Node.js (minimum version 18).
-- Setup is non-interactive and filesystem-based.
+- CLI setup is non-interactive and filesystem-based.
 - `docs/` is always included in the generation targets.
 
 ### Assumptions (need confirmation if incorrect)
@@ -226,6 +248,7 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 | Architecture doc | ✅ Complete | Captures current scaffold-only architecture.
 | Template content completeness | ✅ Complete | Templates include basic documentation and AI agent guidance.
 | uvx distribution | ✅ Complete | Python CLI implemented and published to PyPI.
+| Agent skill (FR-030 to FR-040) | 🔄 In Progress | `skills/aicite/`; see TC-013 to TC-021 in the test plan.
 | AiCite project detection (FR-025) | 🔄 Proposed | Need marker file or package.json entry to detect AiCite usage.
 | Selective agent content update (FR-026) | 🔄 Proposed | Need `--agents-only` or similar flag to update agent content without touching docs.
 | Usage guidance discoverability (FR-008) | 🔄 Proposed | Ensure CLI output clearly points users to the canonical “how to use” guide post-setup.

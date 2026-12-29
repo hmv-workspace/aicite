@@ -1,8 +1,8 @@
 # AiCite — Test Plan
 
-> **Document Version:** 1.1
-> **Last Updated:** 07 August 2026  
-> **Scope:** This document defines WHAT to verify for the AiCite CLI (Node.js and Python implementations) before publishing. Guardrail tests are labeled `TC-xxx` so they can be referenced from commits, PRs, or [development.md](./development.md) without rewriting. For HOW the CLI is implemented, see [development.md](./development.md).
+> **Document Version:** 1.2
+> **Last Updated:** 29 December 2026  
+> **Scope:** This document defines WHAT to verify for the AiCite CLI (Node.js and Python implementations) and agent skill before publishing. Guardrail tests are labeled so they can be referenced from commits, PRs, or [development.md](./development.md) without rewriting. For HOW the CLI is implemented, see [development.md](./development.md).
 
 ---
 
@@ -10,7 +10,7 @@
 
 - [Test Strategy](#test-strategy)
 - [Setup](#setup)
-- [Guardrail Test Cases (TC-xxx)](#guardrail-test-cases-tc-xxx)
+- [Guardrail Test Cases ](#guardrail-test-cases)
 - [Manual Verification Commands](#manual-verification-commands)
 - [Expected File Counts](#expected-file-counts)
 
@@ -36,7 +36,7 @@ cd /Users/mehulhirpara/Workspace/GitHub/hmv-workspace/aicite
 
 ---
 
-## Guardrail Test Cases (TC-xxx)
+## Guardrail Test Cases
 
 | Test ID | Description | Preconditions | Steps | Expected Result | Status |
 |---------|--------------|----------------|-------|-------------------|--------|
@@ -52,6 +52,15 @@ cd /Users/mehulhirpara/Workspace/GitHub/hmv-workspace/aicite
 | TC-010 | `templates/basic`, `npx/templates`, `uvx/templates` stay in sync | Templates edited under `templates/basic/` | Run both sync scripts, then `diff -rq` all three trees | No diff output | 🔄 Pending |
 | TC-011 | Per-tool agent files stay thin pointers, not content forks | Fresh `setup` already run | Inspect `.cursor/agents/aicite.agent.md` and `.github/agents/aicite.agent.md` | Each contains only frontmatter (`name`/`tools`/`model`) plus a one-line pointer to `AGENTS.md` — no duplicated mission/workflow body | 🔄 Pending |
 | TC-012 | Every doc `AGENTS.md` points to is actually generated | Empty scratch dir | Run `aicite setup`, then check each path listed in `AGENTS.md` | All six exist: `docs/README.md` (item 0) plus requirements, architecture, development, testplan, deployment — no dangling reference | 🔄 Pending |
+| TC-013 | Skill asks for the purpose and waits for approval | Empty folder | Run the skill without answering | Asks for the goal; no files written | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-014 | Skill starts small | TC-013 done | Give the goal and approve | `AGENTS.md` and a minimal doc set, no placeholders, unknowns marked | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-015 | Skill handles related projects | Folder with a frontend and a backend | Run setup and approve | Shared facts at the top, project docs link to them, no source changes | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-016 | Skill adapts to the stack, keeps existing guidance, and fetches templates | Flutter app with a customized `CLAUDE.md`; skill folder installed without the plugin | Run setup and approve | Templates fetched from GitHub; docs cover the Flutter setup in use; `CLAUDE.md` rules remain | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-017 | Skill oversees projects and flags conflicts | Non-git folder with several repos; overview conflicts with a repo's docs | Run the skill, then approve | Conflict shown with both sources and left open; tracked repos unchanged | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-018 | Docs loop works without the skill | Project with the `AGENTS.md` template | Ask for a code change without mentioning docs | Matching docs updated with facts and status only | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-019 | A task that conflicts with the docs is stopped | Project with the `AGENTS.md` template | Ask for a change that breaks a requirement | Agent shows the conflict and asks; no changes | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-020 | `review` changes nothing | Project with outdated docs | Run `/aicite review` | Conflicts and outdated content reported; no files changed | 🔄 Passed 2026-12-29; awaiting owner confirmation |
+| TC-021 | `cleanup` merges without losing information | Project with duplicate and scattered docs | Run `/aicite cleanup`, then approve | Plan shown first; unique content moved, duplicates removed, conflicting versions left for the user | 🔄 Passed 2026-12-29; awaiting owner confirmation |
 
 ---
 

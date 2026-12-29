@@ -1,8 +1,8 @@
 # AiCite — Development
 
-> **Document Version:** 1.1
-> **Last Updated:** 07 August 2026  
-> **Scope:** This document defines HOW to implement and develop AiCite. It covers the current implementation status, repository structure, CLI behavior, local development setup, template development workflow, key decisions/learnings, and troubleshooting guidelines. It applies to both the Node.js and Python CLI implementations. Test strategy and test cases are in [testplan.md](./testplan.md), not here.
+> **Document Version:** 1.2
+> **Last Updated:** 29 December 2026  
+> **Scope:** This document defines HOW to implement and develop AiCite. It covers the current implementation status, repository structure, CLI behavior, local development setup, template development workflow, learnings, and troubleshooting guidelines. It applies to both the Node.js and Python CLI implementations. Test strategy and test cases are in [testplan.md](./testplan.md), not here.
 
 ---
 
@@ -13,7 +13,7 @@
 - [CLI Behavior (Implementation Notes)](#cli-behavior-implementation-notes)
 - [Local Development](#local-development)
 - [Template Development Workflow](#template-development-workflow)
-- [Key Decisions and Learnings](#key-decisions-and-learnings)
+- [Learnings](#learnings)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -29,6 +29,7 @@ In this repo today:
 - A Python package under `uvx/` is published as the `aicite` package on PyPI.
 - The Python CLI entrypoint is `uvx/aicite/cli.py` (uses argparse and pathlib).
 - Templates live in `templates/basic/` (source of truth) and are synced into respective distribution directories during packaging via `npx/scripts/sync-templates.js` and `uvx/scripts/sync-templates.py`.
+- An agent skill lives in `skills/aicite/`, with plugin manifests in `.claude-plugin/`. It reads `templates/basic/` from the plugin or from GitHub and has no copy of its own.
 
 ---
 
@@ -40,6 +41,8 @@ In this repo today:
 ├── AGENTS.md, CLAUDE.md         # this repo's own agent guidance (dogfooding)
 ├── docs/                        # repo documentation (requirements/architecture/development/testplan/deployment)
 ├── templates/basic/             # canonical templates (copied into distribution packages during build)
+├── .claude-plugin/              # Claude Code plugin + marketplace manifests
+├── skills/aicite/               # agent skill (SKILL.md)
 ├── npx/                         # publishable npm package
 │   ├── package.json             # package metadata (name/version/bin/engines)
 │   ├── package-lock.json        # npm lockfile (keeps node_modules inside npx/)
@@ -138,26 +141,14 @@ This runs `npm pack --dry-run` and triggers `prepack` (template sync) as part of
 ## Template Development Workflow
 
 1. Edit templates under `templates/basic/` (the single source of truth — never edit `npx/templates/` or `uvx/templates/` directly, they are generated).
-2. Sync into both distribution directories: `node npx/scripts/sync-templates.js && python3 uvx/scripts/sync-templates.py`.
+2. Sync into both distribution directories: `node npx/scripts/sync-templates.js && python3 uvx/scripts/sync-templates.py`. The skill needs no sync.
 3. Validate the publish artifact includes updated templates via `cd npx && npm run pack:dry`.
 4. Run the guardrail test cases in [testplan.md](./testplan.md) before publishing.
 5. Publish from `npx/` and `uvx/` (see [deployment.md](./deployment.md)).
 
 ---
 
-## Key Decisions and Learnings
-
-> Verified decisions and learnings from active development of AiCite itself.
-
-### Decisions
-
-| Date | Decision | Context | Alternatives Considered | Rationale |
-|------|----------|---------|--------------------------|-----------|
-| 2026-08-07 | Consolidated per-tool Architect-Assistant/Developer-Assistant pairs into a single `AiCite-Agent` mode/persona (Copilot, Cursor, KiloCode) | Users kept forgetting to switch modes between architecture and implementation work | Keep the two-mode split; add more explicit handoff prompts | One mode covering the full lifecycle removes the switching failure mode entirely |
-| 2026-08-07 | Added `AGENTS.md` as shared guidance any AI tool can read directly; `CLAUDE.md` is a thin pointer to it and ships behind a new opt-in `--claude` target; `AGENTS.md` always ships bundled with `docs` | Templates had no Claude Code adapter despite AiCite's "any AI tool" goal; tool-specific files were duplicating the same operating rules | Duplicate the same content into `CLAUDE.md` directly | Single source of truth avoids the two files drifting out of sync over time |
-| 2026-08-07 | Split `docs/implementation.md` into `docs/development.md` (HOW to build — plan, API contract, key decisions/learnings) and `docs/testplan.md` (WHAT to verify — guardrail tests labeled `TC-xxx`) | `CLAUDE.md`/`AGENTS.md` already referenced this 5-doc set, but the shipped template only had 4 docs | Keep testing content embedded inside one implementation doc | Matches the doc set this repo's own agent guidance already promises; separates "how it's built" from "how it's verified" |
-
-### Learnings
+## Learnings
 
 | Date | Learning | Context | Impact |
 |------|----------|---------|--------|

@@ -44,8 +44,8 @@ customModes:
       Create and maintain these documents with **user-verified facts only**:
       1. `docs/requirements.md` — WHAT to build, with tracker status (✅ Complete / 🔄 In Progress / ⚠️ Blocked).
       2. `docs/architecture.md` — HOW it's designed, with tracker status per component.
-      3. `docs/development.md` — HOW it's built (build plan, API contract, key decisions/learnings).
-      4. `docs/testplan.md` — test cases (guardrail tests labeled TC-xxx).
+      3. `docs/development.md` — HOW it's built (build plan, API contract, learnings).
+      4. `docs/testplan.md` — test cases, including the guardrail tests.
       5. `docs/deployment.md` — indexed deployment guide (environments, steps, rollback, monitoring, verification, troubleshooting).
 
       **Do not create any other documents unless explicitly instructed.**

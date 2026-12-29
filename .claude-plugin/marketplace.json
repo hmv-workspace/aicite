@@ -1,0 +1,14 @@
+{
+  "name": "aicite",
+  "description": "AiCite: specs-driven project docs for people and AI agents.",
+  "owner": { "name": "hmv-workspace", "url": "https://github.com/hmv-workspace" },
+  "plugins": [
+    {
+      "name": "aicite",
+      "source": "./",
+      "description": "Docs-as-code for any workspace: sets up, reviews, and cleans up a small set of project docs and AGENTS.md, and flags conflicts.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}

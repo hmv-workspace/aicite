@@ -1,8 +1,8 @@
 # AiCite — Deployment (Publishing & Release Ops)
 
-> **Document Version:** 1.0  
-> **Last Updated:** 16 March 2026  
-> **Scope:** This document defines HOW to deploy and release AiCite. AiCite is an SDD framework distributed via lightweight CLI installers (no servers), so deployment primarily involves publishing the npm and PyPI packages. It covers release artifacts, publish procedures, verification steps, rollback strategies, and CI/CD pipeline configuration.  
+> **Document Version:** 1.1  
+> **Last Updated:** 29 December 2026  
+> **Scope:** This document defines HOW to deploy and release AiCite. AiCite is an SDD framework distributed via lightweight CLI installers and an agent skill (no servers), so deployment primarily involves publishing the npm and PyPI packages and pushing the skill to GitHub. It covers release artifacts, publish procedures, verification steps, rollback strategies, and CI/CD pipeline configuration.  
 > **Out of scope:** Local development setup, build instructions, test cases, architecture rationale.
 
 ---
@@ -13,6 +13,7 @@
 - [Environments](#environments)
 - [Publish Procedure (npm)](#publish-procedure-npm)
 - [Publish Procedure (PyPI)](#publish-procedure-pypi)
+- [Release Procedure (Agent Skill)](#release-procedure-agent-skill)
 - [Verification (Post-Publish)](#verification-post-publish)
 - [Monitoring & Alerting (Release Quality)](#monitoring-alerting-release-quality)
 - [Rollback / Mitigation](#rollback-mitigation)
@@ -28,6 +29,7 @@
 |---|---|---|
 | npm package `aicite` | `npx/` | npm registry (supports `npx aicite@latest …`) |
 | Python package `aicite` | `uvx/` | PyPI registry (supports `uvx aicite@latest …`) |
+| Agent skill `aicite` | `skills/aicite/`, `.claude-plugin/` | this GitHub repo |
 | Templates | `templates/basic/` → synced to `npx/templates/basic/` and `uvx/templates/basic/` | bundled in respective distribution packages |
 
 ### Released Versions
@@ -152,6 +154,18 @@ Notes:
 - The `python -m build` command creates both source distribution and wheel files in the `dist/` directory.
 - `twine` is used to upload the package to PyPI.
 - Ensure your PyPI credentials are properly configured (either via `~/.pypirc` or environment variables).
+
+---
+
+## Release Procedure (Agent Skill)
+
+1. Bump `version` in both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+2. Run `claude plugin validate .`.
+3. Run TC-013 to TC-021 in [testplan.md](./testplan.md).
+4. Push to `main`. Users install from the repo, so this is the release.
+5. Verify with `npx skills add hmv-workspace/aicite --list`.
+
+To roll back, revert the commit, bump the version again, and push.
 
 ---
 

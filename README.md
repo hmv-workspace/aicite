@@ -34,8 +34,8 @@ your-project/
 │   ├── README.md            # project overview
 │   ├── requirements.md      # plain-English requirements, status-tracked
 │   ├── architecture.md      # system design, decisions, diagrams (as text)
-│   ├── development.md       # build plan, API contract, key decisions/learnings
-│   ├── testplan.md          # test strategy, guardrail test cases (TC-xxx)
+│   ├── development.md       # build plan, API contract, learnings
+│   ├── testplan.md          # test strategy, guardrail test cases 
 │   └── deployment.md        # deploy steps, environments, rollback notes
 └── .github/
     └── agents/
@@ -60,6 +60,37 @@ AiCite generates an `AGENTS.md` aligned with the [agents.md](https://github.com/
 ## Quick Start
 
 Get started with AiCite in under a minute!
+
+### AI agent skill (tailored docs)
+
+The skill looks at your folder, compares it with its docs (or asks what the project is for if there are none), and suggests the smallest useful update. Nothing is written until you approve.
+
+It works for a new idea, an existing app, a workspace with several projects, or a folder where you track many repos. The doc set is small and fixed, so information stays in one place as the project evolves.
+
+```sh
+npx skills add hmv-workspace/aicite        # this project only
+npx skills add hmv-workspace/aicite -g     # all your projects
+```
+
+Or install it as a Claude Code plugin (2.1.275 or later):
+
+```
+/plugin install aicite --marketplace hmv-workspace/aicite
+```
+
+Then ask your agent:
+
+- *"Set up my project docs"* to create a small set of docs and an `AGENTS.md`
+- *"Do the docs still match the code?"* to find stale docs and conflicts
+- *"Track the projects in this folder"* to see what each one should do and what it's doing now
+- *"Give me a project status report"* to see progress and blockers
+- *"Clean up the project docs"* to merge scattered docs and remove duplicates
+
+You can also run `/aicite`, or go straight to `/aicite setup`, `/aicite review`, or `/aicite cleanup` (use `/aicite:aicite` when installed as a plugin). The generated `AGENTS.md` tells every agent to check the docs before and after each task, whether or not it has the skill. The docs hold your expectations, so conflicts are flagged for you to decide.
+
+When installed with `npx skills`, the skill downloads its reference templates from this repo.
+
+Prefer blank templates or a scripted setup? Use the CLI below.
 
 ### JavaScript/Node.js (npm)
 ```bash
@@ -192,7 +223,7 @@ Update the development progress status in the development document.
 Use these prompts to work with AI agents on test planning and verification:
 
 ```
-Write guardrail test cases (TC-xxx) for the user authentication feature based on the requirements and development documents.
+Write guardrail test cases  for the user authentication feature based on the requirements and development documents.
 ```
 
 ```

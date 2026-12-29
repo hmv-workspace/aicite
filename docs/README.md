@@ -24,7 +24,7 @@ The rules agents follow are in [`AGENTS.md`](../AGENTS.md) at the repository roo
 | [requirements.md](./requirements.md) | **WHAT** to build — features, requirements, targets | Product owner / business analyst |
 | [architecture.md](./architecture.md) | **HOW** it's designed — design decisions, tech stack, patterns | Tech lead / architect |
 | [development.md](./development.md) | **HOW** to build it — APIs, database schema, code structure | Engineering |
-| [testplan.md](./testplan.md) | **WHAT** to verify — test strategy, guardrail test cases (`TC-xxx`) | QA / test engineering |
+| [testplan.md](./testplan.md) | **WHAT** to verify — test strategy, guardrail test cases  | QA / test engineering |
 | [deployment.md](./deployment.md) | **HOW** to deploy & operate — procedures, monitoring, security configs | DevOps / SRE |
 
 Owners are a default for teams — adjust them to your organization. On a solo project one person holds every role, and nothing here requires otherwise. Agents don't enforce ownership; they follow each document's **Scope** line.
@@ -36,7 +36,7 @@ Run this cycle with your AI assistant:
 1. **Define (WHAT)** — open [requirements.md](./requirements.md) and describe the feature. Ask your agent to help refine it.
 2. **Design (HOW)** — open [architecture.md](./architecture.md) and plan the approach. Ask your agent to review it for scalability and security.
 3. **Plan (HOW)** — open [development.md](./development.md) and settle the technical details (APIs, schema, code structure). Then: *"Implement this based on the requirements, architecture, and development plan in `docs/`."*
-4. **Verify (WHAT to check)** — open [testplan.md](./testplan.md) and define the test cases (guardrail tests get a `TC-xxx` ID). Ask your agent to write or run tests against them.
+4. **Verify (WHAT to check)** — open [testplan.md](./testplan.md) and define the test cases (guardrail tests get an ID). Ask your agent to write or run tests against them.
 5. **Track** — your agent reports what it ran and what is outstanding; you confirm completion and the status moves to ✅. Agents mark progress (🔄) and blockers (⚠️) themselves, never ✅.
 
 ## Tool Alignment
