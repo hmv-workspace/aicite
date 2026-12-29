@@ -129,17 +129,17 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 
 | ID | Requirement | Priority | Status |
 |---|---|---:|---|
-| FR-030 | Provide an `aicite` skill, installable from this repo, that can be run at any time | High | 🔄 In Progress (built; not yet released)
-| FR-031 | Inspect the folder first; ask for the goal or purpose when there are no docs | High | 🔄 In Progress
-| FR-032 | Use only the template doc set, creating the docs the project has content for; add others only on request; always include `AGENTS.md` | High | 🔄 In Progress
-| FR-033 | Get approval before writing and never silently overwrite a file | High | 🔄 In Progress
-| FR-034 | Mark assumptions and unknowns instead of inventing content | High | 🔄 In Progress
+| FR-030 | Provide an `aicite` skill, installable from this repo, that can be run at any time | High | ✅ Implemented
+| FR-031 | Inspect the folder first; ask for the goal or purpose when there are no docs | High | ✅ Implemented
+| FR-032 | Use only the template doc set, creating the docs the project has content for; add others only on request; always include `AGENTS.md` | High | ✅ Implemented
+| FR-033 | Get approval before writing and never silently overwrite a file | High | ✅ Implemented
+| FR-034 | Mark assumptions and unknowns instead of inventing content | High | ✅ Implemented
 | FR-035 | The generated `AGENTS.md` requires a docs check before and after every task | High | ✅ Implemented (template, shared with the CLI)
-| FR-036 | Use `templates/basic/` from the plugin, or fetch it from the public repo; keep no second copy | Medium | 🔄 In Progress
-| FR-037 | Flag conflicts between docs, or between docs and code, for the user to settle | High | 🔄 In Progress
-| FR-038 | Support single projects, related projects, and folders that oversee other projects | High | 🔄 In Progress
-| FR-039 | Adapt content to the project's stack | High | 🔄 In Progress
-| FR-040 | Offer `setup`, `review` (read-only), and `cleanup` modes in one skill | High | 🔄 In Progress
+| FR-036 | Use `templates/basic/` from the plugin, or fetch it from the public repo; keep no second copy | Medium | ✅ Implemented
+| FR-037 | Flag conflicts between docs, or between docs and code, for the user to settle | High | ✅ Implemented
+| FR-038 | Support single projects, related projects, and folders that oversee other projects | High | ✅ Implemented
+| FR-039 | Adapt content to the project's stack | High | ✅ Implemented
+| FR-040 | Offer `setup`, `review` (read-only), and `cleanup` modes in one skill | High | ✅ Implemented
 
 #### Acceptance Criteria (for FR-007, FR-014, FR-025)
 
@@ -248,7 +248,7 @@ AiCite is an open-source specs-driven development (SDD) framework for AI agent a
 | Architecture doc | ✅ Complete | Captures current scaffold-only architecture.
 | Template content completeness | ✅ Complete | Templates include basic documentation and AI agent guidance.
 | uvx distribution | ✅ Complete | Python CLI implemented and published to PyPI.
-| Agent skill (FR-030 to FR-040) | 🔄 In Progress | `skills/aicite/`; see TC-013 to TC-021 in the test plan.
+| Agent skill (FR-030 to FR-040) | ✅ Complete | `skills/aicite/`; see TC-013 to TC-021 in the test plan.
 | AiCite project detection (FR-025) | 🔄 Proposed | Need marker file or package.json entry to detect AiCite usage.
 | Selective agent content update (FR-026) | 🔄 Proposed | Need `--agents-only` or similar flag to update agent content without touching docs.
 | Usage guidance discoverability (FR-008) | 🔄 Proposed | Ensure CLI output clearly points users to the canonical “how to use” guide post-setup.
