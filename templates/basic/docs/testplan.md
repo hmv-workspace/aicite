@@ -1,7 +1,7 @@
 # Test Plan Template
 
 > **Created:** August 2026  
-> **Scope:** WHAT to verify — test strategy, guardrail test cases (`TC-xxx`), expected results, status.  
+> **Scope:** WHAT to verify — test strategy, guardrail test cases, expected results, status.  
 > **Out of scope:** Implementation detail, requirement definitions, fixes. Note fixes in `development.md`.
 
 ---
@@ -23,7 +23,7 @@
 > This document defines **WHAT to verify** and is the single source of truth for:
 > - Test strategy (unit, integration, E2E, manual)
 > - Test environments and data
-> - The guardrail test case catalog (`TC-xxx`)
+> - The guardrail test case catalog
 > - Entry/exit criteria and defect handling
 >
 > **For WHAT was built (requirements and acceptance criteria), see [requirements.md](./requirements.md).**  
@@ -46,7 +46,7 @@
 
 ## Test Cases (Guardrail)
 
-> Guardrail tests protect against regressions in behavior that must never silently break. Every guardrail test gets a stable `TC-xxx` ID, referenced from code comments, PR descriptions, or [development.md](./development.md) where relevant.
+> Guardrail tests protect against regressions in behavior that must never silently break. Every guardrail test gets a stable ID, referenced from code comments, PR descriptions, or [development.md](./development.md) where relevant.
 
 ---
 
@@ -58,7 +58,7 @@
 
 ## Defect Management
 
-> Track defects found during testing, linked to the guardrail test case (`TC-xxx`) that surfaced them.
+> Track defects found during testing, linked to the guardrail test case that surfaced them.
 
 ---
 

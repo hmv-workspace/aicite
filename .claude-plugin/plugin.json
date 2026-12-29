@@ -1,0 +1,10 @@
+{
+  "name": "aicite",
+  "description": "Docs-as-code for any workspace: sets up, reviews, and cleans up a small set of project docs and AGENTS.md, and flags conflicts.",
+  "version": "0.1.0",
+  "author": { "name": "hmv-workspace", "url": "https://github.com/hmv-workspace" },
+  "homepage": "https://github.com/hmv-workspace/aicite",
+  "repository": "https://github.com/hmv-workspace/aicite",
+  "license": "MIT",
+  "keywords": ["specs-driven-development", "documentation", "agents-md", "agent-skill"]
+}

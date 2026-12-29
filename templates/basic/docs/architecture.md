@@ -50,7 +50,7 @@
 
 ## Design Decisions and Rationale
 
-> Document key architectural decisions and explain why they were made.
+> State the current design decisions, each with a short reason where it is not obvious. When a decision changes, edit it here; do not keep a log of changes.
 
 ---
 

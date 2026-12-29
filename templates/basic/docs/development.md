@@ -1,7 +1,7 @@
 # Development Plan Template
 
 > **Created:** February 2026  
-> **Scope:** HOW to implement it — build plan, API contracts, data schema, code structure, local setup, decisions and learnings.  
+> **Scope:** HOW to implement it — build plan, API contracts, data schema, code structure, local setup, learnings.  
 > **Out of scope:** New requirements, architectural rationale, test cases (see `testplan.md`), release procedures (see `deployment.md`).
 
 ---
@@ -16,7 +16,7 @@
 6. [Code Structure and Organization](#code-structure-and-organization)
 7. [API Contract](#api-contract)
 8. [Data Storage and Persistence](#data-storage-and-persistence)
-9. [Key Decisions and Learnings](#key-decisions-and-learnings)
+9. [Learnings](#learnings)
 10. [Code Review and Quality Gates](#code-review-and-quality-gates)
 11. [Development Debugging and Troubleshooting](#development-debugging-and-troubleshooting)
 12. [Risk Mitigation](#risk-mitigation)
@@ -33,7 +33,7 @@
 > - API contract and data contracts between components
 > - Database schema design
 > - Code quality gates and review processes
-> - Key decisions made and lessons learned during development
+> - Practical lessons learned during development
 > - Implementation-specific risk mitigation and dependency management
 >
 > **For architecture and design decisions, see [architecture.md](./architecture.md).**  
@@ -88,9 +88,9 @@
 
 ---
 
-## Key Decisions and Learnings
+## Learnings
 
-> Capture decisions made during development and what was learned — this is what keeps the doc a living record instead of a one-time plan. Only add entries verified by the developer; do not speculate.
+> Practical lessons that will help the next person, such as known pitfalls and workarounds. Add only what has been verified, and remove entries that no longer apply. Design decisions belong in [architecture.md](./architecture.md#design-decisions-and-rationale).
 
 ---
 
@@ -131,7 +131,7 @@
 | Code Structure | 🔄 Pending | [Any notes] |
 | API Contract | 🔄 Pending | [Any notes] |
 | Data Storage | 🔄 Pending | [Any notes] |
-| Key Decisions and Learnings | 🔄 Pending | [Any notes] |
+| Learnings | 🔄 Pending | [Any notes] |
 | Quality Gates | 🔄 Pending | [Any notes] |
 | Development Debugging | 🔄 Pending | [Any notes] |
 | Risk Mitigation | 🔄 Pending | [Any notes] |

@@ -1,7 +1,7 @@
 # AiCite — Architecture
 
-> **Document Version:** 1.1  
-> **Last Updated:** 07 August 2026  
+> **Document Version:** 1.2  
+> **Last Updated:** 29 December 2026  
 > **Scope:** This document defines HOW AiCite is designed and structured. It describes the current implementation (a minimal CLI that copies versioned templates) and planned distribution options. It covers architectural components, design decisions, technology stack, scalability, security, and maintenance plans.  
 > **Out of scope:** Requirement statements, code-level implementation, API payloads, schema DDL, test cases, deploy procedures.
 
@@ -27,7 +27,8 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 
 **Key architectural characteristics:**
 - **Local scaffolding system**: A CLI (`aicite setup`) copies a curated set of documentation and assistant guidance templates into the user’s repository
-- **No backend service**: No database, and no network dependency during setup
+- **Agent skill**: `skills/aicite/` instructs the user's own AI agent to understand the workspace and create or update tailored docs, using the same templates as a reference
+- **No backend service**: No database, and no network dependency during CLI setup
 - **Multi-tool support**: Generates guidance for GitHub Copilot, KiloCode, Cursor IDE, Claude Code, and other tools (extensible)
 - **Specs-driven approach**: Documentation includes status indicators for requirements, architecture, development, and deployment, enabling real-time project tracking
 
@@ -35,7 +36,7 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 
 **Relationship to agents.md:** AiCite generates an `AGENTS.md` aligned with the [agents.md](https://github.com/agentsmd/agents.md) cross-tool convention. AiCite does not compete with that convention — it supplies the content model behind it. `AGENTS.md` stays a thin router; `docs/` (requirements → architecture → development → testplan → deployment, each with its own scope and status tracking) is the payload it points to.
 
-**Core architectural pattern:** deterministic template generation (filesystem copy) with safe defaults (skip existing files unless `--force`).
+**Core architectural pattern (CLI):** deterministic template generation (filesystem copy) with safe defaults (skip existing files unless `--force`).
 
 ---
 
@@ -53,8 +54,10 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 | Templates shipped with Python package | `uvx/templates/basic/` | Template set bundled into the published PyPI package.
 | JavaScript template sync script | `npx/scripts/sync-templates.js` | Copies repo templates into `npx/templates/` during `prepack`.
 | Python template sync script | `uvx/scripts/sync-templates.py` | Copies repo templates into `uvx/templates/` during build.
+| Agent skill | `skills/aicite/SKILL.md` | Instructions for the docs loop, run by the user's AI agent. Reads `templates/basic/` from the plugin or from GitHub.
+| Plugin manifests | `.claude-plugin/` | Make this repo installable as a Claude Code plugin and marketplace.
 
-### Component Interactions (runtime flow)
+### Component Interactions (CLI runtime flow)
 
 1. User runs `npx aicite@latest setup` (or `aicite setup` when installed).
 2. CLI parses options:
@@ -70,6 +73,18 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 	- `AGENTS.md` and everything under `docs/` are gated by the `docs` target — which is unconditional today, since every code path (`--only`, explicit flags, or no flags) always adds `docs` to the target set.
 5. CLI prints a summary (targets chosen, wrote/skipped counts) and exits.
 
+### Skill Flow
+
+Understand the folder → compare it with its docs, or ask its purpose if there are none → suggest the smallest useful update → get approval → write and check.
+
+| Folder | What the skill maintains |
+|---|---|
+| One project | `AGENTS.md` and the template docs it has content for |
+| Several related projects | One shared `docs/` at the top and a short `AGENTS.md` per project; separate docs only for projects owned or released separately |
+| Overseeing other projects | `docs/README.md` with expected and actual state per project; tracked projects are read-only |
+
+**Keeping docs in the loop:** the skill loads only when relevant, so the rules for every task live in the generated `AGENTS.md`. These are instructions to the agent, not technical enforcement; running the skill again catches what gets missed.
+
 ---
 
 ## Design Decisions and Rationale
@@ -81,6 +96,13 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 | Safe-by-default file writing | Skip existing files unless `--force` is used | Avoid accidental clobbering of user content.
 | “Docs always generated” rule | `docs/` is forcibly included in targets | Ensures there is a central documentation baseline in every setup.
 | Prepack template sync | `prepack` copies repo templates into package templates | Keeps publish output consistent without manual steps.
+| One agent persona per tool | A single `AiCite-Agent` covers the full lifecycle | Users forgot to switch between separate architecture and development modes.
+| `AGENTS.md` holds the shared rules | `CLAUDE.md` and the Copilot and Cursor agent files only point to it | One copy of the rules cannot drift between tools.
+| Skill alongside the CLI | One interactive skill, with the CLIs unchanged | The skill tailors content; the CLI stays predictable and scriptable.
+| Skill references templates | Read from the plugin, or fetched from the public repo | One source of truth. Without the plugin, setup needs internet access and uses the latest `main`; if the fetch fails, the skill continues from its own guidance.
+| Fixed doc set | Content evolves; the number of files does not | More files scatter information and create competing sources of truth.
+| One skill with modes | `setup`, `review`, and `cleanup` share one `SKILL.md` | Separate skills would each need a copy of the same rules.
+| User owns intent | The skill flags conflicts and never settles them | Agents build from the docs, so expectations must not drift to match the code.
 
 ---
 
@@ -104,6 +126,7 @@ AiCite is an **open-source specs-driven development (SDD) framework** for AI age
 
 - **Primary:** publish the `npx/` package as the `aicite` npm package (supports `npx aicite@latest setup`).
 - **Secondary:** publish the `uvx/` package as the `aicite` PyPI package (supports `uvx aicite setup`).
+- **Agent skill:** installed directly from this repo with `npx skills add hmv-workspace/aicite` or as a Claude Code plugin.
 
 ### Environments
 
@@ -130,7 +153,7 @@ No long-running processes, queues, caches, or concurrency controls are currently
 
 | Security Aspect | Design Approach | Notes |
 |---|---|---|
-| Data exfiltration | No network calls in setup | Current implementation uses local filesystem only.
+| Data exfiltration | No network calls in CLI setup | The CLI uses the local filesystem only. The skill runs inside the user's AI agent, whose model provider sees what the agent reads. It may download templates from GitHub and sends no project information.
 | Safe writes | Skip existing files unless `--force` | Reduces risk of destructive actions.
 | Output containment | Destinations are within the current working directory | Paths are derived from template relative paths.
 | Supply-chain risk | Avoid runtime deps | Uses built-in Node modules.
@@ -145,6 +168,7 @@ AiCite is not a running service, so monitoring is primarily **release and qualit
 
 - Version templates alongside CLI releases.
 - Keep `npx/templates/` in sync via `prepack`.
+- Template changes on `main` reach skill users immediately, so keep template paths stable.
 - Keep CLI flags stable; treat changes as breaking only when required.
 
 ### Monitoring (quality signals)
