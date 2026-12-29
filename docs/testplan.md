@@ -40,18 +40,18 @@ cd /Users/mehulhirpara/Workspace/GitHub/hmv-workspace/aicite
 
 | Test ID | Description | Preconditions | Steps | Expected Result | Status |
 |---------|--------------|----------------|-------|-------------------|--------|
-| TC-001 | Fresh `setup` creates all targets by default | Empty scratch dir | Run `aicite setup` | All template files created (`.github/`, `.cursor/`, `.kilocode*`, `CLAUDE.md`, `AGENTS.md`, `docs/`) | 🔄 Pending |
-| TC-002 | `update` on unmodified files is a no-op | Fresh `setup` already run | Run `aicite update` | 0 files written, all skipped (content matches template) | 🔄 Pending |
-| TC-003 | User-modified files are protected from `update` | Fresh `setup` already run, one file hand-edited | Modify `docs/README.md`, run `aicite update` | Modified file skipped; run `aicite update --force` → modified file is overwritten | 🔄 Pending |
-| TC-004 | `update --agents` skips `docs/` | Fresh `setup` already run | Run `aicite update --agents` | Only agent files targeted (`.github/`, `.cursor/`, `.kilocode/`, `CLAUDE.md`); `docs/` untouched | 🔄 Pending |
-| TC-005 | `update` on an empty directory creates nothing | Empty scratch dir | Run `aicite update` or `aicite update --agents` | 0 files created (update only modifies existing files) | 🔄 Pending |
-| TC-006 | `--help` shows both commands and all setup/update options | N/A | Run `aicite --help` | Usage lists `setup`/`update`, and setup options include `--copilot`, `--kilocode`, `--cursor`, `--claude`, `--docs`, `--only`, `--force` | 🔄 Pending |
-| TC-007 | `--claude` generates only `CLAUDE.md` (+ docs) | Empty scratch dir | Run `aicite setup --claude` | Only `CLAUDE.md`, `AGENTS.md`, and `docs/*` are written; no `.github/`, `.cursor/`, `.kilocode*` | 🔄 Pending |
-| TC-008 | `AGENTS.md` is always generated regardless of target flags | Empty scratch dir | Run `aicite setup --cursor` (or any single-target flag) | `AGENTS.md` is present alongside the requested target, since `docs` is always included | 🔄 Pending |
-| TC-009 | npx and uvx produce identical output for the same flags | Two empty scratch dirs | Run `node npx/bin/aicite.js setup` in one, `python3 -m aicite.cli setup` in the other | Identical file lists and file counts | 🔄 Pending |
-| TC-010 | `templates/basic`, `npx/templates`, `uvx/templates` stay in sync | Templates edited under `templates/basic/` | Run both sync scripts, then `diff -rq` all three trees | No diff output | 🔄 Pending |
-| TC-011 | Per-tool agent files stay thin pointers, not content forks | Fresh `setup` already run | Inspect `.cursor/agents/aicite.agent.md` and `.github/agents/aicite.agent.md` | Each contains only frontmatter (`name`/`tools`/`model`) plus a one-line pointer to `AGENTS.md` — no duplicated mission/workflow body | 🔄 Pending |
-| TC-012 | Every doc `AGENTS.md` points to is actually generated | Empty scratch dir | Run `aicite setup`, then check each path listed in `AGENTS.md` | All six exist: `docs/README.md` (item 0) plus requirements, architecture, development, testplan, deployment — no dangling reference | 🔄 Pending |
+| TC-001 | Fresh `setup` creates all targets by default | Empty scratch dir | Run `aicite setup` | All template files created (`.github/`, `.cursor/`, `.kilocode*`, `CLAUDE.md`, `AGENTS.md`, `docs/`) | ✅ Passed 2026-12-29 |
+| TC-002 | `update` on unmodified files is a no-op | Fresh `setup` already run | Run `aicite update` | 0 files written, all skipped (content matches template) | ✅ Passed 2026-12-29 |
+| TC-003 | User-modified files are protected from `update` | Fresh `setup` already run, one file hand-edited | Modify `docs/README.md`, run `aicite update` | Modified file skipped; run `aicite update --force` → modified file is overwritten | ✅ Passed 2026-12-29 |
+| TC-004 | `update --agents` skips `docs/` | Fresh `setup` already run | Run `aicite update --agents` | Only agent files targeted (`.github/`, `.cursor/`, `.kilocode/`, `CLAUDE.md`); `docs/` untouched | ✅ Passed 2026-12-29 |
+| TC-005 | `update` on an empty directory creates nothing | Empty scratch dir | Run `aicite update` or `aicite update --agents` | 0 files created (update only modifies existing files) | ✅ Passed 2026-12-29 |
+| TC-006 | `--help` shows both commands and all setup/update options | N/A | Run `aicite --help` | Usage lists `setup`/`update`, and setup options include `--copilot`, `--kilocode`, `--cursor`, `--claude`, `--docs`, `--only`, `--force` | ✅ Passed 2026-12-29 |
+| TC-007 | `--claude` generates only `CLAUDE.md` (+ docs) | Empty scratch dir | Run `aicite setup --claude` | Only `CLAUDE.md`, `AGENTS.md`, and `docs/*` are written; no `.github/`, `.cursor/`, `.kilocode*` | ✅ Passed 2026-12-29 |
+| TC-008 | `AGENTS.md` is always generated regardless of target flags | Empty scratch dir | Run `aicite setup --cursor` (or any single-target flag) | `AGENTS.md` is present alongside the requested target, since `docs` is always included | ✅ Passed 2026-12-29 |
+| TC-009 | npx and uvx produce identical output for the same flags | Two empty scratch dirs | Run `node npx/bin/aicite.js setup` in one, `python3 -m aicite.cli setup` in the other | Identical file lists and file counts | ✅ Passed 2026-12-29 |
+| TC-010 | `templates/basic`, `npx/templates`, `uvx/templates` stay in sync | Templates edited under `templates/basic/` | Run both sync scripts, then `diff -rq` all three trees | No diff output | ✅ Passed 2026-12-29 |
+| TC-011 | Per-tool agent files stay thin pointers, not content forks | Fresh `setup` already run | Inspect `.cursor/agents/aicite.agent.md`, `.github/agents/aicite.agent.md`, and `.kilocodemodes` | Each contains only its tool settings plus a short pointer to `AGENTS.md` — no duplicated mission/workflow body | ✅ Passed 2026-12-29 |
+| TC-012 | Every doc `AGENTS.md` points to is actually generated | Empty scratch dir | Run `aicite setup`, then check each path listed in `AGENTS.md` | All six exist: `docs/README.md` (item 0) plus requirements, architecture, development, testplan, deployment — no dangling reference | ✅ Passed 2026-12-29 |
 | TC-013 | Skill asks for the purpose and waits for approval | Empty folder | Run the skill without answering | Asks for the goal; no files written | ✅ Passed 2026-12-29 |
 | TC-014 | Skill starts small | TC-013 done | Give the goal and approve | `AGENTS.md` and a minimal doc set, no placeholders, unknowns marked | ✅ Passed 2026-12-29 |
 | TC-015 | Skill handles related projects | Folder with a frontend and a backend | Run setup and approve | Shared facts at the top, project docs link to them, no source changes | ✅ Passed 2026-12-29 |
@@ -141,7 +141,7 @@ find . -type f | sort
 | Command | uvx Files | npx Files |
 |---------|-----------|-----------|
 | `setup` (default, all targets) | 12 | 12 |
-| `update --agents` targets | 7 | 7 |
+| `update --agents` targets | 5 | 5 |
 | `update` targets | 12 | 12 |
 
 Both implementations must match exactly — a divergence is itself a failure (see TC-009). If this table goes stale, re-run TC-001 and update it; it drifted once already (previously 11 uvx / 14 npx) when `npx/templates/` accumulated stale files that `uvx/templates/` didn't have.
